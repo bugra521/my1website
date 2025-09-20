@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Tekstil Atığı & Çevre - Bilgilendirici Kaynak</title>
+<meta name="description" content="Tekstil atıklarının çevresel etkileri: karbon emisyonu, su kullanımı, kimyasallar, mikrofiberler ve yeniden kullanım çözümleri. Etkileşimli hesaplayıcı içerir.">
+<style>
+  :root{
+    --bg:#f6faf6;
+    --card:#ffffff;
+    --accent:#2e8b57;
+    --muted:#5b6b5b;
+    --glass: rgba(255,255,255,0.7);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    background: linear-gradient(180deg,#f3faf3 0%, #eef9ee 100%);
+    color:#112;
+    -webkit-font-smoothing:antialiased;
+  }
+  header.site{
+    background: linear-gradient(90deg,var(--accent), #1f6b3f);
+    color:white;
+    padding:36px 16px;
+    text-align:center;
+  }
+  header.site h1{margin:0;font-size:clamp(1.4rem,3.6vw,2.4rem)}
+  header.site p{margin:8px 0 0;opacity:0.95}
+
+  nav.top{
+    display:flex;gap:12px;justify-content:center;padding:12px 10px;background:rgba(255,255,255,0.6);
+    position:sticky;top:0;backdrop-filter: blur(6px);z-index:60;border-bottom:1px solid rgba(0,0,0,0.06);
+  }
+  nav.top a{color:var(--accent);text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:600}
+  nav.top a:hover{background:var(--glass)}
+
+  main.container{max-width:1100px;margin:28px auto;padding:0 16px}
+  .hero{
+    display:grid;grid-template-columns:1fr 420px;gap:22px;align-items:center;margin-bottom:20px;
+  }
+  .hero .lead{background:var(--card);padding:22px;border-radius:12px;box-shadow:0 10px 30px rgba(10,20,10,0.06)}
+  .hero h2{margin:0 0 8px;color:#0b4f2b}
+  .hero p{margin:0;color:var(--muted)}
+  .hero .side{
+    background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.95));
+    padding:16px;border-radius:12px;border:4px solid rgba(46,139,87,0.08);box-shadow:0 8px 20px rgba(10,20,10,0.04);
+  }
+  .stat{display:flex;gap:12px;align-items:center}
+  .stat .num{font-weight:800;color:var(--accent);font-size:1.6rem}
+  .muted{color:var(--muted);font-size:0.95rem}
+
+  section.card{background:var(--card);padding:18px;border-radius:12px;margin-bottom:18px;box-shadow:0 10px 24px rgba(10,20,10,0.04)}
+  section.card h3{margin-top:0;color:#114a2a}
+
+  /* Grid for info */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  .img-frame{border-radius:12px;overflow:hidden;border:6px solid rgba(46,139,87,0.06)}
+  .img-frame img{width:100%;display:block;height:220px;object-fit:cover}
+
+  /* accordion */
+  .accordion .acc-btn{width:100%;text-align:left;padding:12px;border-radius:10px;border:1px solid rgba(10,30,10,0.06);background:linear-gradient(180deg,#fff,#f7fff7);font-weight:700;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;cursor:pointer}
+  .acc-panel{max-height:0;overflow:hidden;transition:max-height .36s ease;padding:0 12px}
+
+  /* video grid */
+  .video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .video-thumb{background:#000;height:0;padding-top:56.25%;position:relative;border-radius:10px;overflow:hidden}
+  .video-thumb iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+
+  /* calculator */
+  .calc {display:grid;gap:10px;max-width:520px}
+  .calc input[type="number"], .calc input[type="text"]{padding:10px;border-radius:8px;border:1px solid #ddd;width:100%}
+  .calc button{background:var(--accent);color:var(--card);padding:10px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+  .result{padding:10px;border-radius:10px;background:linear-gradient(180deg,#f8fff8,#ffffff);border:1px solid rgba(0,0,0,0.04)}
+
+  footer{padding:22px;text-align:center;color:var(--muted);font-size:0.95rem;margin-top:24px}
+
+  /* responsive */
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr}
+    .two-col{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <h1>Tekstil Atığı & Doğa — Bilgilendirici Rehber</h1>
+  <p>Karbon, su, kimyasallar ve mikroplastikler: tekstillerin hayat döngüsü çevreyi nasıl etkiler? Çözümler: yeniden kullanım & döngüsel tasarım.</p>
+</header>
+
+<nav class="top" aria-label="Ana Menü">
+  <a href="#overview">Genel Bakış</a>
+  <a href="#impacts">Çevresel Etkiler</a>
+  <a href="#reuse">Yeniden Kullanım</a>
+  <a href="#calculator">Hesaplayıcı</a>
+  <a href="#resources">Kaynaklar</a>
+</nav>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="lead">
+      <h2>Atık Tekstiller — Neden Önemli?</h2>
+      <p>Tekstil endüstrisi yalnızca üretim sırasında değil, ürünün ömrü sona erdiğinde de çevre üzerinde büyük etkiler bırakır. Bu sayfada karbon emisyonu, su kullanımı, kimyasal kirlilik ve mikrofiber kirliliği gibi konuları ele alıyoruz; ayrıca pratik yeniden kullanım çözümleri ve bir etki hesaplayıcısı sunuyoruz.</p>
+
+      <div style="margin-top:14px" class="stat">
+        <div>
+          <div class="num">%48</div>
+          <div class="muted">Geri dönüşüme uygun olmadığı için hatlarda işlenemeyen tekstil payı (örnek gösterim)</div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="side">
+      <div class="muted">Hızlı not</div>
+      <p class="muted" style="margin-top:6px">Sayısal değerler ürün tipine, bölgeye ve altyapıya göre değişir. Hesaplayıcı bölümünde kendi verinizi kullanarak daha doğru sonuç alabilirsiniz.</p>
+
+      <div style="margin-top:12px">
+        <strong>Hızlı eylem önerileri</strong>
+        <ul style="padding-left:18px;margin-top:8px">
+          <li>Bağışlamadan önce temizleyin ve ıslak parçaları ayırın</li>
+          <li>Yeniden kullanım & onarım atölyelerine yönlendirin</li>
+          <li>Kıyafet seçiminde dayanıklı ve tamir edilebilir ürünleri tercih edin</li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Overview -->
+  <section id="overview" class="card">
+    <h3>Genel Bakış</h3>
+    <div class="two-col">
+      <div>
+        <p>Tekstil ürünleri; üretim, kullanım ve atık aşamalarında su tüketimi, enerji kullanımı, kimyasal salımlar ve mikroplastik yayılımına sebep olabilir. Ürünün hangi hammaddeden yapıldığı (pamuk / polyester / yün / karışık) etkileri büyük ölçüde değiştirir.</p>
+        <p>Bu site, atık tekstillerin çevresel etkilerini anlamanıza yardımcı olacak temel bilgileri ve yeniden kullanım odaklı çözümleri sunar.</p>
+      </div>
+      <div class="img-frame"><img alt="Tekstil yığını" src="https://images.unsplash.com/photo-1525201548942-d8732f6617a0?auto=format&fit=crop&w=1200&q=80"></div>
+    </div>
+  </section>
+
+  <!-- Impacts -->
+  <section id="impacts" class="card">
+    <h3>Çevresel Etkiler — Özet</h3>
+
+    <article style="margin-bottom:12px">
+      <h4 style="margin:8px 0">1) Karbon Emisyonu</h4>
+      <p>Tekstil üretimi (lif üretimi, işleme, nakliye) önemli miktarda sera gazı (CO₂-e) salar. Aynı zamanda atıkların yakılması veya çürütülmesi de emisyon üretir. Örnek etki hesaplamaları için hesaplayıcıya göz atın.</p>
+    </article>
+
+    <article style="margin-bottom:12px">
+      <h4 style="margin:8px 0">2) Su Kullanımı & Kirliliği</h4>
+      <p>Pamuk gibi doğal liflerin yetiştirilmesi ve tekstil boyama işlemleri yüksek su kullanımı ve kimyasal atık su bırakabilir. Boyar maddeler ve yardımcı kimyasallar uygun arıtma olmadan suyu kirletir.</p>
+    </article>
+
+    <article style="margin-bottom:12px">
+      <h4 style="margin:8px 0">3) Mikrofiber ve Plastik Kirliliği</h4>
+      <p>Sentetik lifler (polyester, naylon vb.) yıkama sırasında mikroplastik/mikrofiber salımı yapar; bunlar su yollarına ve deniz ekosistemlerine girer, besin zincirine yayılır.</p>
+    </article>
+
+    <article>
+      <h4 style="margin:8px 0">4) Tehlikeli Kimyasallar</h4>
+      <p>Boyalar, solventler ve bakım yardımcıları insan sağlığı ve çevre açısından risk oluşturabilir. Bu kimyasalların kontrolsüz salımı su ve toprakta kalıcı etkiler bırakır.</p>
+    </article>
+  </section>
+
+  <!-- Reuse solutions -->
+  <section id="reuse" class="card">
+    <h3>Yeniden Kullanım & Döngüsel Çözümler</h3>
+    <div class="two-col">
+      <div>
+        <ul>
+          <li><strong>Onarım & Tamir:</strong> Küçük onarımlar ürünlerin ömrünü uzatır.</li>
+          <li><strong>Upcycling / Yeniden Tasarım:</strong> Eski giysilerden yeni ürünler (çanta, yastık, dolgu, oyuncak).</li>
+          <li><strong>Tekstil Koleksiyon Noktaları:</strong> Ayrıştırma altyapısı olan yerel merkezler ile iş birliği.</li>
+          <li><strong>Eğitim & İstihdam:</strong> Atölye programları ile topluluğa kazanç sağlama.</li>
+        </ul>
+        <p style="margin-top:8px" class="muted">Bizim önerimiz: bağışlama + yerel yeniden kullanım kanallarını tercih edin; ıslak/küflü/yırtık parçaları önceden ayırın.</p>
+      </div>
+      <div class="img-frame"><img alt="Atölye" src="https://images.unsplash.com/photo-1548247412-3c53f1b5a0b2?auto=format&fit=crop&w=1200&q=80"></div>
+    </div>
+  </section>
+
+  <!-- Calculator -->
+  <section id="calculator" class="card">
+    <h3>Etkİ Hesaplayıcı — Yaklaşık Karbon Tasarrufu</h3>
+    <p class="muted">Aşağıdaki hesaplayıcı, belirttiğiniz miktar tekstili yeniden kullanarak *tahmini* kaç kg CO₂ eşdeğeri (CO₂e) kazandığınıza bakar. (Varsayılan emisyon faktörü örnek amaçlıdır; gerçek değer ürün tipine göre değişir.)</p>
+
+    <div class="calc" style="margin-top:12px">
+      <label>Miktar (kg) — yeniden kullandığınız/çöp olmaktan kurtardığınız tekstil:
+        <input id="kgInput" type="number" min="0" step="0.1" value="10">
+      </label>
+
+      <label>Emisyon faktörü (kg CO₂e / kg tekstil) — (ör: 3.5)
+        <input id="factorInput" type="number" min="0" step="0.1" value="3.5">
+      </label>
+
+      <button id="calcBtn">Hesapla</button>
+
+      <div id="calcResult" class="result" aria-live="polite">Sonuç burada gösterilecek.</div>
+    </div>
+
+    <p style="margin-top:8px" class="muted">Açıklama: Hesap = <code>kg * faktör</code>. Faktör; kumaş türü, üretim kaynağı ve atık yönetimi altyapısına göre değişir. Daha doğru sonuç için ürün-spesifik veriler kullanın.</p>
+  </section>
+
+  <!-- Videos / resources -->
+  <section id="projects" class="card">
+    <h3>Projeler & Eğitim Videoları (Örnekler)</h3>
+    <p class="muted">Aşağıda örnek YouTube videoları gömülüdür; kendi videolarınızı eklemek isterseniz iframe src değerlerini değiştirin.</p>
+    <div class="video-grid" style="margin-top:12px">
+      <div>
+        <div class="video-thumb"><iframe src="https://www.youtube.com/embed/sB-Cv0gch-Q" allowfullscreen></iframe></div>
+        <div style="margin-top:8px"><strong>Eski tişörtlerden paspas</strong><br><small class="muted">Basit upcycle projesi</small></div>
+      </div>
+
+      <div>
+        <div class="video-thumb"><iframe src="https://www.youtube.com/embed/zJjW4k26e_o" allowfullscreen></iframe></div>
+        <div style="margin-top:8px"><strong>Eski kottan çanta</strong><br><small class="muted">Dayanıklı aksesuar yapımı</small></div>
+      </div>
+
+      <div>
+        <div class="video-thumb"><iframe src="https://www.youtube.com/embed/jGGfJ44a5aY" allowfullscreen></iframe></div>
+        <div style="margin-top:8px"><strong>Patchwork yastık</strong><br><small class="muted">Artan kumaşların değerlendirilmesi</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- accordion examples: myths/facts -->
+  <section class="card">
+    <h3>Sıkça Sorulan & Yanılgılar</h3>
+    <div class="accordion" style="margin-top:12px">
+      <button class="acc-btn" aria-expanded="false">“Tekstil bağışlamak her zaman iyidir” — doğru mu? <span>▾</span></button>
+      <div class="acc-panel"><p>Genelde evet, ama bağışın gerçekten fayda sağlaması için temiz, kuru ve türüne göre ayrıştırılmış olması gerekir. Aksi halde bağış noktaları iş yükü ve maliyet açısından zorlanır; bazı parçalar yakılabilir veya depolanabilir. Yerel rehberlere uyun.</p></div>
+
+      <button class="acc-btn" aria-expanded="false">Mikrofiberler sadece deniz için mi sorun yaratır? <span>▾</span></button>
+      <div class="acc-panel"><p>Mikrofiberler su yollarına, toprak ve gıda zincirine girer; bu hem deniz canlıları hem insan sağlığı için endişe kaynağıdır. Sentetik kullanımını azaltmak ve filtreleme/yenilikçi yıkama teknolojilerini desteklemek önemlidir.</p></div>
+
+      <button class="acc-btn" aria-expanded="false">“Geri dönüşüm merkezine atsam yeter” doğru mu? <span>▾</span></button>
+      <div class="acc-panel"><p>Maalesef bazı merkezlerde ayrıştırma altyapısı sınırlıdır. En iyi uygulama: yerel tekstil-odaklı toplama noktalarını ve onarıma/yeniden kullanıma öncelik veren kuruluşları tercih etmektir.</p></div>
+    </div>
+  </section>
+
+  <!-- resources -->
+  <section id="resources" class="card">
+    <h3>Kaynaklar & Daha Fazlası</h3>
+    <p>Bu sayfa genel eğitim amaçlıdır. Güncel, bölgesel ve teknik veriler için lütfen resmi raporlar, akademik çalışmalar veya ulusal çevre kurumlarının yayınlarını kontrol edin.</p>
+    <ul>
+      <li>Öneri: Tekstil yaşam döngüsü analizleri ve yerel atık yönetimi raporları — yerel çevre ofisleri veya araştırma enstitüleri.</li>
+      <li>İpucu: Eğer istersen bana kullanmak istediğin bir rapor/URL gönder; ben buradaki metinleri ve varsayılan değerleri ona göre güncellerim.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <small>© 2025 Bilgilendirici Tekstil Rehberi — Demo içeriktir. Gerçek veriler/istatistikler için kaynak gösteriniz.</small>
+  </div>
+</footer>
+
+<script>
+/* Accordion */
+document.querySelectorAll('.acc-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const panel = btn.nextElementSibling;
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    // close others
+    document.querySelectorAll('.acc-btn').forEach(b=>b.setAttribute('aria-expanded','false'));
+    document.querySelectorAll('.acc-panel').forEach(p=>p.style.maxHeight = null);
+    if(!expanded){
+      btn.setAttribute('aria-expanded','true');
+      panel.style.maxHeight = panel.scrollHeight + 'px';
+    }
+  });
+});
+
+/* Calculator logic */
+const kgInput = document.getElementById('kgInput');
+const factorInput = document.getElementById('factorInput');
+const calcBtn = document.getElementById('calcBtn');
+const calcResult = document.getElementById('calcResult');
+
+function formatNumber(n){
+  return Number(n).toLocaleString('tr-TR', {maximumFractionDigits:2});
+}
+
+if(calcBtn){
+  calcBtn.addEventListener('click', ()=>{
+    const kg = parseFloat(kgInput.value) || 0;
+    const factor = parseFloat(factorInput.value) || 0;
+    const saved = kg * factor;
+    calcResult.innerHTML = `<strong>${formatNumber(saved)} kg CO₂e</strong> tasarruf (tahmini).<br><small class="muted">Hesap = ${formatNumber(kg)} kg × ${formatNumber(factor)} kgCO₂e/kg</small>`;
+  });
+}
+
+/* Smooth anchor scroll */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', function(e){
+    e.preventDefault();
+    const t = document.querySelector(this.getAttribute('href'));
+    if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+
+/* Reveal on scroll simple */
+function reveal(){
+  document.querySelectorAll('.card, .img-frame, .video-thumb').forEach(el=>{
+    const r = el.getBoundingClientRect();
+    if(r.top < window.innerHeight - 80) el.style.transform = 'translateY(0)';
+  });
+}
+window.addEventListener('load', reveal);
+window.addEventListener('scroll', reveal);
+</script>
+</body>
+</html>
